@@ -1,0 +1,47 @@
+{
+  "name": "roister-lead-qualification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "tsx scripts/migrate.ts && next start -p ${PORT:-3000}",
+    "worker": "tsx scripts/migrate.ts && tsx src/worker/main.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen:big": "tsx scripts/gen-big-csv.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "next": "^15.5.29",
+    "p-limit": "^7.3.3",
+    "papaparse": "^5.7.1",
+    "pg": "^8.23.1",
+    "pg-query-stream": "^4.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tldts": "^7.6.4",
+    "tsx": "^4.23.15",
+    "unpdf": "^2.2.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@electric-sql/pglite-socket": "^0.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
